@@ -1,6 +1,6 @@
 {
   "name": "extensao_painel_ids",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Extensão para Google Chrome que moderniza e aplica o padrão institucional da Prefeitura Municipal de Rio Branco do Sul ao painel eletrônico IDS Saúde.",
   "main": "content.js",
   "scripts": {

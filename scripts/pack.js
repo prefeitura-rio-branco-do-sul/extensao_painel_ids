@@ -58,7 +58,7 @@ const crxIdRaw = sha256Pub.subarray(0, 16);
 const extensionId = crxIdRaw.toString('hex').split('').map(c => String.fromCharCode(parseInt(c, 16) + 97)).join('');
 
 // 5. Coleta todos os arquivos necessários para a extensão
-const includeDirs = ['assets', 'dist', 'src', 'core'];
+const includeDirs = ['assets', 'dist', 'src', 'core', 'templates'];
 const includeFiles = ['manifest.json', 'content.js'];
 
 function getFilesRecursively(dir, baseDir = '') {
@@ -228,6 +228,11 @@ headerLenBuf.writeUInt32LE(crxFileHeader.length, 0);
 const crxBuffer = Buffer.concat([magic, versionBuf, headerLenBuf, crxFileHeader, zipBuffer]);
 const crxOutPath = path.join(rootDir, crxFilename);
 fs.writeFileSync(crxOutPath, crxBuffer);
+
+// Salva também cópia legada para retrocompatibilidade com instalações existentes
+const legacyCrxPath = path.join(rootDir, 'extensao_painel_ids_estilo.crx');
+fs.writeFileSync(legacyCrxPath, crxBuffer);
+console.log(`[Pack] Cópia legada de compatibilidade salva em: ${legacyCrxPath}`);
 
 const crxSha256 = crypto.createHash('sha256').update(crxBuffer).digest('hex');
 

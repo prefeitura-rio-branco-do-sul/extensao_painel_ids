@@ -2,6 +2,15 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.3.2] - 2026-11-30
+
+### Corrigido
+- Corrigido erro de carregamento de template no Chrome (`Denying load of templates/panel.html`).
+- Atualizados os caminhos padrão do core em `constants.js` para apontarem para o submódulo `core/`.
+- Adicionado template padrão embutido em `dom.js` como contingência para garantir renderização instantânea sem falhas de rede.
+- Adicionadas entradas redundantes de `templates/*` e `core/templates/*` em `web_accessible_resources` no `manifest.json`.
+- Adicionada cópia de retrocompatibilidade do CRX (`extensao_painel_ids_estilo.crx`) para máquinas com políticas antigas.
+
 ## [1.3.1] - 2026-11-30
 
 ### Modificado
