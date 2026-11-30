@@ -2,6 +2,15 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.3.1] - 2026-11-30
+
+### Modificado
+- Desacoplamento da arquitetura central para o submódulo `painel_extensao_core` (`https://github.com/prefeitura-rio-branco-do-sul/painel_extensao_core`).
+- Migração de componentes de UI, estilos CSS, carrossel RSS, relógio e áudio para o core compartilhado.
+- Implementação de adaptador específico `src/adapters/idsAdapter.js` conectando ao `PanelEngine` do core.
+- Renomeação do repositório para `extensao_painel_ids` e do pacote para `extensao_painel_ids.crx`.
+- Atualização das URLs de atualização automática no `updates.xml` e `manifest.json`.
+
 ## [1.3.0] - 2026-11-17
 
 ### Adicionado

@@ -1,36 +1,46 @@
 // =============================================================
 // Extensão Painel IDS Saúde - Rio Branco do Sul
-// Bundle standalone gerado automaticamente a partir de src/
+// Bundle standalone gerado automaticamente a partir de core/ e src/
 // =============================================================
 (() => {
 
 // --- Inlined templates/panel.html ---
-window.__RBS_PANEL_TEMPLATE__ = "<!-- ============================================================= -->\n<!-- Template Estrutural do Painel RBS (Prefeitura de Rio Branco do Sul) -->\n<!-- ============================================================= -->\n\n<!-- Cabeçalho Superior -->\n<header class=\"top-bar\">\n    <div class=\"logo-prefeitura\">\n        <img id=\"rbs-logo-pref\" src=\"{{LOGO_PREFEITURA}}\" alt=\"Prefeitura de Rio Branco do Sul\">\n    </div>\n    \n    <h1 class=\"unit-title\" id=\"rbs-unit-title\"></h1>\n    \n    <div class=\"header-right\">\n        <div class=\"date-time\">\n            <div class=\"date-info\">\n                <span class=\"day-of-week\" id=\"rbs-day-of-week\"></span>\n                <span class=\"full-date\" id=\"rbs-full-date\"></span>\n            </div>\n            <div class=\"clock\" id=\"rbs-clock\" aria-label=\"Hora local\"></div>\n        </div>\n        <div class=\"logo-ids\">\n            <img id=\"rbs-logo-ids\" src=\"{{LOGO_IDS}}\" alt=\"IDS Logo\">\n        </div>\n    </div>\n</header>\n\n<!-- Conteúdo Principal -->\n<main class=\"main-container\" id=\"rbs-main-container\">\n    <!-- Apresentação de Chamada (Destaque quando chamado) -->\n    <section class=\"call-presentation\" id=\"rbs-call-presentation\" aria-live=\"assertive\" aria-atomic=\"true\">\n        <div class=\"calling-status\">CHAMANDO AGORA</div>\n        <h2 class=\"calling-name\" id=\"rbs-calling-name\"></h2>\n        <div class=\"calling-destination\">\n            <span class=\"destination-label\">DESTINO</span>\n            <span class=\"calling-location\" id=\"rbs-calling-location\"></span>\n            <span class=\"destination-arrow\" aria-hidden=\"true\">→</span>\n        </div>\n        <div class=\"calling-ticket\" id=\"rbs-calling-ticket\"></div>\n    </section>\n\n    <!-- Card de Notícias (Esquerda) -->\n    <section class=\"news-card\">\n        <div class=\"news-image-container\">\n            <img id=\"news-image\" class=\"news-bg-image\" src=\"\" alt=\"Notícia da Prefeitura\">\n            <div class=\"tag-noticias\">NOTÍCIAS DA PREFEITURA</div>\n            <div class=\"carousel-dots\" id=\"carousel-dots\" aria-label=\"Navegação de notícias\"></div>\n        </div>\n        <div class=\"news-content\">\n            <h2 id=\"news-title\">Carregando notícias da prefeitura...</h2>\n            <p id=\"news-subtitle\"></p>\n            <a class=\"news-link\">Saiba mais em riobrancodosul.pr.gov.br</a>\n        </div>\n        <div class=\"news-progress\">\n            <span class=\"news-progress-indicator\" id=\"rbs-progress-indicator\"></span>\n        </div>\n    </section>\n\n    <!-- Lista de Chamadas (Direita) -->\n    <section class=\"calls-card\">\n        <h2 class=\"calls-title\">ÚLTIMAS CHAMADAS</h2>\n        <ul class=\"calls-list\" id=\"rbs-calls-list\"></ul>\n    </section>\n</main>\n\n<footer class=\"bottom-bar\"></footer>\n";
+window.__RBS_PANEL_TEMPLATE__ = "<!-- ============================================================= -->\n<!-- Template Estrutural do Painel RBS (Prefeitura de Rio Branco do Sul) -->\n<!-- ============================================================= -->\n\n<!-- Cabeçalho Superior -->\n<header class=\"top-bar\">\n    <div class=\"logo-prefeitura\">\n        <img id=\"rbs-logo-pref\" src=\"{{LOGO_PREFEITURA}}\" alt=\"Prefeitura de Rio Branco do Sul\">\n    </div>\n    \n    <h1 class=\"unit-title\" id=\"rbs-unit-title\"></h1>\n    \n    <div class=\"header-right\">\n        <div class=\"date-time\">\n            <div class=\"date-info\">\n                <span class=\"day-of-week\" id=\"rbs-day-of-week\"></span>\n                <span class=\"full-date\" id=\"rbs-full-date\"></span>\n            </div>\n            <div class=\"clock\" id=\"rbs-clock\" aria-label=\"Hora local\"></div>\n        </div>\n        <div class=\"logo-ids logo-sistema\" id=\"rbs-logo-sistema-container\">\n            <img id=\"rbs-logo-ids\" class=\"rbs-logo-sistema-img\" src=\"{{LOGO_SISTEMA}}\" alt=\"{{NOME_SISTEMA}}\">\n        </div>\n    </div>\n</header>\n\n<!-- Conteúdo Principal -->\n<main class=\"main-container\" id=\"rbs-main-container\">\n    <!-- Apresentação de Chamada (Destaque quando chamado) -->\n    <section class=\"call-presentation\" id=\"rbs-call-presentation\" aria-live=\"assertive\" aria-atomic=\"true\">\n        <div class=\"calling-status\">CHAMANDO AGORA</div>\n        <h2 class=\"calling-name\" id=\"rbs-calling-name\"></h2>\n        <div class=\"calling-destination\">\n            <span class=\"destination-label\">DESTINO</span>\n            <span class=\"calling-location\" id=\"rbs-calling-location\"></span>\n            <span class=\"destination-arrow\" aria-hidden=\"true\">→</span>\n        </div>\n        <div class=\"calling-ticket\" id=\"rbs-calling-ticket\"></div>\n    </section>\n\n    <!-- Card de Notícias (Esquerda) -->\n    <section class=\"news-card\">\n        <div class=\"news-image-container\">\n            <img id=\"news-image\" class=\"news-bg-image\" src=\"\" alt=\"Notícia da Prefeitura\">\n            <div class=\"tag-noticias\">NOTÍCIAS DA PREFEITURA</div>\n            <div class=\"carousel-dots\" id=\"carousel-dots\" aria-label=\"Navegação de notícias\"></div>\n        </div>\n        <div class=\"news-content\">\n            <h2 id=\"news-title\">Carregando notícias da prefeitura...</h2>\n            <p id=\"news-subtitle\"></p>\n            <a class=\"news-link\">Saiba mais em riobrancodosul.pr.gov.br</a>\n        </div>\n        <div class=\"news-progress\">\n            <span class=\"news-progress-indicator\" id=\"rbs-progress-indicator\"></span>\n        </div>\n    </section>\n\n    <!-- Lista de Chamadas (Direita) -->\n    <section class=\"calls-card\">\n        <h2 class=\"calls-title\">ÚLTIMAS CHAMADAS</h2>\n        <ul class=\"calls-list\" id=\"rbs-calls-list\"></ul>\n    </section>\n</main>\n\n<footer class=\"bottom-bar\"></footer>\n";
 
-// --- src/config/constants.js ---
+// --- core/src/config/constants.js ---
 // =============================================================
-// Configurações e Constantes Globais
+// Configurações e Constantes Globais - Core do Painel Institucional
 // =============================================================
 
-const getExtUrl = (file) => (typeof chrome !== "undefined" && chrome.runtime?.getURL ? chrome.runtime.getURL(file) : file);
+const getExtUrl = (file) =>
+    typeof chrome !== "undefined" && chrome.runtime?.getURL
+        ? chrome.runtime.getURL(file)
+        : file;
 
+// Recursos Visuais Padrão (Institucionais)
 const LOGO_PREFEITURA = getExtUrl("assets/images/brasao-rio-branco.png");
 const LOGO_PREFEITURA_FALLBACK = getExtUrl("assets/images/brasao-rio-branco.png");
-const LOGO_IDS = getExtUrl("assets/images/logo-ids.png");
 const DEFAULT_IMG_FACHADA = getExtUrl("assets/images/fallback-1.jpeg");
 const DEFAULT_IMG_BEZERROS = getExtUrl("assets/images/fallback-2.jpeg");
 const CSS_URL = getExtUrl("assets/css/painel.css");
 const TEMPLATE_URL = getExtUrl("templates/panel.html");
 
+// Notícias Oficiais (Feed RSS da Prefeitura)
 const RSS_URL = "https://api.rss2json.com/v1/api.json?rss_url=https://riobrancodosul.atende.net/cidadao/rss/noticias";
 
+// Temporizadores Padrão (ms)
 const CALL_PRESENTATION_DURATION = 15000;
 const SLIDE_ROTATION_INTERVAL = 8000;
 const RSS_REFRESH_INTERVAL = 10 * 60 * 1000;
 const CALL_AGE_UPDATE_INTERVAL = 15000;
-const DOM_SYNC_INTERVAL = 1000;
 const MAX_CALL_HISTORY = 10;
 
+// Áudio e Voz Padrão
+const DEFAULT_CHIME_URL = "https://pmrbs.eossuite.com.br/resolverLink/01M4X51CD25XTQTRZXXVRWEANB";
+const DEFAULT_AUDIO_RATE = 0.9;
+const DEFAULT_AUDIO_LANG = "pt-BR";
+
+// Slides Iniciais de Contingência
 const INITIAL_SLIDES = [
     {
         image: DEFAULT_IMG_FACHADA,
@@ -48,13 +58,7 @@ const INITIAL_SLIDES = [
 
 const FALLBACK_IMAGES = [DEFAULT_IMG_FACHADA, DEFAULT_IMG_BEZERROS];
 
-const RECENT_CALL_PAIRS = [
-    { nameId: "O249_id", locId: "O251_id", minutesAgo: 2 },
-    { nameId: "O265_id", locId: "O269_id", minutesAgo: 5 },
-    { nameId: "O281_id", locId: "O285_id", minutesAgo: 8 }
-];
-
-// --- src/utils/formatters.js ---
+// --- core/src/utils/formatters.js ---
 // =============================================================
 // Formatadores e Manipulação de Texto
 // =============================================================
@@ -93,7 +97,7 @@ const parseDestination = (raw) => {
     return { location: clean, timeStr: "" };
 };
 
-// --- src/utils/validation.js ---
+// --- core/src/utils/validation.js ---
 // =============================================================
 // Validações de Pacientes, Locais e Senhas
 // =============================================================
@@ -139,7 +143,7 @@ const isValidTicket = (ticket) => {
     return true;
 };
 
-// --- src/utils/dom.js ---
+// --- core/src/utils/dom.js ---
 // =============================================================
 // Construtores de DOM e Injeção de Estilos
 // =============================================================
@@ -161,7 +165,7 @@ const fetchPanelTemplate = async (templateUrl) => {
                 return panelTemplateCache;
             }
         } catch (e) {
-            console.warn("[Painel RBS] Fetch do template panel.html via rede falhou:", e);
+            console.warn("[Painel Core] Fetch do template panel.html via rede falhou:", e);
         }
     }
     return panelTemplateCache || "";
@@ -176,12 +180,28 @@ const injectStyles = (cssUrl) => {
     (document.head || document.documentElement).appendChild(link);
 };
 
-const createPanelDOM = async (logoPrefeitura, logoIds, templateUrl) => {
+const createPanelDOM = async (param1, param2, param3) => {
     let root = document.getElementById("rbs-painel-app");
     if (root) return root;
 
     root = document.createElement("div");
     root.id = "rbs-painel-app";
+
+    let logoPrefeitura = "";
+    let logoSistema = "";
+    let nomeSistema = "Sistema";
+    let templateUrl = "";
+
+    if (typeof param1 === "object" && param1 !== null) {
+        logoPrefeitura = param1.logoPrefeitura || "";
+        logoSistema = param1.logoSistema || param1.logoIds || "";
+        nomeSistema = param1.nomeSistema || param1.systemName || "Sistema";
+        templateUrl = param1.templateUrl || param2 || "";
+    } else {
+        logoPrefeitura = param1 || "";
+        logoSistema = param2 || "";
+        templateUrl = param3 || "";
+    }
 
     let template = await fetchPanelTemplate(templateUrl);
     if (!template && typeof window !== "undefined" && window.__RBS_PANEL_TEMPLATE__) {
@@ -191,9 +211,11 @@ const createPanelDOM = async (logoPrefeitura, logoIds, templateUrl) => {
     if (template) {
         root.innerHTML = template
             .replace(/\{\{LOGO_PREFEITURA\}\}/g, logoPrefeitura)
-            .replace(/\{\{LOGO_IDS\}\}/g, logoIds);
+            .replace(/\{\{LOGO_SISTEMA\}\}/g, logoSistema)
+            .replace(/\{\{LOGO_IDS\}\}/g, logoSistema)
+            .replace(/\{\{NOME_SISTEMA\}\}/g, nomeSistema);
     } else {
-        console.error("[Painel RBS] Nenhum template HTML encontrado para inicializar o painel.");
+        console.error("[Painel Core] Nenhum template HTML encontrado para inicializar o painel.");
     }
 
     return root;
@@ -219,7 +241,7 @@ const createHistoryItem = (name, location, calledAt, timeStr = "", active = fals
     return item;
 };
 
-// --- src/services/rssService.js ---
+// --- core/src/services/rssService.js ---
 // =============================================================
 // Serviço de Notícias RSS
 // =============================================================
@@ -266,7 +288,7 @@ const fetchRssNews = async (rssUrl, fallbackImages) => {
     }
 };
 
-// --- src/components/clock.js ---
+// --- core/src/components/clock.js ---
 // =============================================================
 // Componente de Relógio e Data em Tempo Real
 // =============================================================
@@ -297,7 +319,7 @@ const initClock = (clockEl, dayOfWeekEl, fullDateEl) => {
     return { updateClock, timer };
 };
 
-// --- src/components/carousel.js ---
+// --- core/src/components/carousel.js ---
 // =============================================================
 // Componente de Carrossel de Notícias
 // =============================================================
@@ -444,32 +466,30 @@ const initCarousel = (elements, initialSlides = []) => {
     };
 };
 
-// --- src/components/calls.js ---
+// --- core/src/components/calls.js ---
 // =============================================================
-// Componente de Chamadas e Sincronização IDS Saúde (UniGUI)
+// Componente de Chamadas - Apresentação e Histórico (Genérico)
 // =============================================================
 
 
 const initCalls = (elements, options = {}) => {
-    const { mainContainer, callPresentation, callingName, callingTicket, callingLocation, callsList } = elements;
-    const { onCallEnd } = options;
+    const {
+        mainContainer,
+        callPresentation,
+        callingName,
+        callingTicket,
+        callingLocation,
+        callsList
+    } = elements;
+
+    const {
+        presentationDuration = CALL_PRESENTATION_DURATION,
+        maxHistory = MAX_CALL_HISTORY,
+        onCallEnd,
+        onCallAnnounced
+    } = options;
 
     let callTimeout = null;
-    let lastCalledName = "";
-    let lastCall1Text = "";
-
-    // Pré-carrega valores iniciais do DOM para evitar falso disparo de inicialização
-    const initialCallingEl = document.getElementById("O113_id");
-    if (initialCallingEl) {
-        lastCalledName = initialCallingEl.textContent.trim();
-    }
-    const initialCall1El = document.getElementById("O249_id");
-    if (initialCall1El) {
-        const initialCall1Name = initialCall1El.textContent.trim();
-        if (isValidPatientName(initialCall1Name)) {
-            lastCall1Text = initialCall1Name;
-        }
-    }
 
     const updateCallAges = () => {
         if (!callsList) return;
@@ -491,14 +511,15 @@ const initCalls = (elements, options = {}) => {
         const rawTicket = (call.ticket || "").trim();
 
         if (!isValidPatientName(name)) {
-            console.log(`[Painel RBS] Chamada ignorada (placeholder/inválido): "${name}"`);
+            console.log(`[Painel Core] Chamada ignorada (placeholder/inválido): "${name}"`);
             return;
         }
 
-        const location = isValidLocation(rawLoc) ? rawLoc : "CONSULTÓRIO";
+        const parsed = parseDestination(rawLoc);
+        const location = isValidLocation(parsed.location) ? parsed.location : (isValidLocation(rawLoc) ? rawLoc : "ATENDIMENTO");
         const cleanTicket = isValidTicket(rawTicket) ? rawTicket.replace(/^senha\s*:?\s*/i, "").trim() : "";
 
-        console.log(`[Painel RBS] Chamando: ${name} -> ${location} (${cleanTicket})`);
+        console.log(`[Painel Core] Chamando: ${name} -> ${location} ${cleanTicket ? `(${cleanTicket})` : ""}`);
 
         if (callingName) callingName.textContent = name;
         if (callingLocation) callingLocation.textContent = location;
@@ -522,12 +543,20 @@ const initCalls = (elements, options = {}) => {
             callsList.querySelectorAll(".current-call").forEach((el) => el.classList.remove("current-call"));
             callsList.querySelectorAll(".call-item.active").forEach((el) => el.classList.remove("active"));
 
-            const historyItem = createHistoryItem(name, location, Date.now(), "", true);
+            const historyItem = createHistoryItem(name, location, call.timestamp || Date.now(), parsed.timeStr || "", true);
             historyItem.classList.add("current-call");
             callsList.prepend(historyItem);
 
-            while (callsList.children.length > MAX_CALL_HISTORY) {
+            while (callsList.children.length > maxHistory) {
                 callsList.lastElementChild.remove();
+            }
+        }
+
+        if (typeof onCallAnnounced === "function") {
+            try {
+                onCallAnnounced({ name, location, ticket: cleanTicket, timestamp: call.timestamp || Date.now() });
+            } catch (err) {
+                console.error("[Painel Core] Erro no callback onCallAnnounced:", err);
             }
         }
 
@@ -541,90 +570,26 @@ const initCalls = (elements, options = {}) => {
             if (typeof onCallEnd === "function") {
                 onCallEnd();
             }
-        }, CALL_PRESENTATION_DURATION);
+        }, presentationDuration);
     };
 
-    const populateInitialCalls = () => {
-        if (!callsList) return;
+    const setInitialCalls = (callsArray) => {
+        if (!callsList || !Array.isArray(callsArray) || callsArray.length === 0) return;
 
-        const calls = [];
-        RECENT_CALL_PAIRS.forEach((pair) => {
-            const nameEl = document.getElementById(pair.nameId);
-            const locEl = document.getElementById(pair.locId);
-            const name = nameEl ? nameEl.textContent.trim() : "";
-            const rawLoc = locEl ? locEl.textContent.trim() : "";
+        callsList.innerHTML = "";
+        callsArray.forEach((c, idx) => {
+            if (!c || !isValidPatientName(c.name)) return;
+            const parsed = parseDestination(c.location || "");
+            const location = isValidLocation(parsed.location) ? parsed.location : (isValidLocation(c.location) ? c.location : "ATENDIMENTO");
+            const calledAt = c.calledAt || c.timestamp || Date.now();
+            const timeStr = c.timeStr || parsed.timeStr || "";
 
-            if (isValidPatientName(name)) {
-                const parsed = parseDestination(rawLoc);
-                const location = isValidLocation(parsed.location) ? parsed.location : "CONSULTÓRIO";
-                let calledAt = Date.now() - pair.minutesAgo * 60000;
-                calls.push({
-                    name,
-                    location,
-                    calledAt,
-                    timeStr: parsed.timeStr
-                });
-            }
+            const item = createHistoryItem(c.name, location, calledAt, timeStr, idx === 0);
+            callsList.appendChild(item);
         });
-
-        if (calls.length > 0) {
-            callsList.innerHTML = "";
-            calls.forEach((c, idx) => {
-                const item = createHistoryItem(c.name, c.location, c.calledAt, c.timeStr, idx === 0);
-                callsList.appendChild(item);
-            });
-        }
     };
 
-    const syncWithIdsDom = () => {
-        // A. Verifica se o painel UniGUI abriu a aba de chamada em destaque (#OF3_id)
-        const callingTab = document.getElementById("OF3_id");
-        const callingNameEl = document.getElementById("O113_id");
-        const callingLocEl = document.getElementById("O137_id");
-        const callingTicketEl = document.getElementById("O117_id");
-
-        const isCallingTabVisible =
-            callingTab &&
-            !callingTab.classList.contains("x-hidden-offsets") &&
-            callingTab.getAttribute("aria-hidden") !== "true" &&
-            callingTab.style.display !== "none" &&
-            callingTab.style.visibility !== "hidden";
-
-        const currentName = callingNameEl ? callingNameEl.textContent.trim() : "";
-
-        if (isValidPatientName(currentName)) {
-            if ((isCallingTabVisible || currentName !== lastCalledName) && currentName !== lastCalledName) {
-                lastCalledName = currentName;
-                const rawLoc = callingLocEl ? callingLocEl.textContent.trim() : "";
-                const parsed = parseDestination(rawLoc);
-                const loc = isValidLocation(parsed.location) ? parsed.location : "CONSULTÓRIO";
-                const ticket = callingTicketEl ? callingTicketEl.textContent.trim() : "";
-                announceCall({ name: currentName, location: loc, ticket });
-            }
-        } else if (currentName) {
-            // Guarda placeholder (ex: 'Inicializando..' ou 'Nome Usuário') para evitar falso disparo posterior
-            lastCalledName = currentName;
-        }
-
-        if (!isCallingTabVisible && !callTimeout && mainContainer && mainContainer.classList.contains("is-calling")) {
-            mainContainer.classList.remove("is-calling");
-        }
-
-        // B. Sincroniza a lista de últimas chamadas do rodapé do IDS Saúde
-        const call1NameEl = document.getElementById("O249_id");
-        const call1Name = call1NameEl ? call1NameEl.textContent.trim() : "";
-
-        if (isValidPatientName(call1Name) && call1Name !== lastCall1Text) {
-            lastCall1Text = call1Name;
-            populateInitialCalls();
-        }
-    };
-
-    // Preenche chamadas iniciais extraídas do IDS
-    populateInitialCalls();
-
-    const ageTimer = window.setInterval(updateCallAges, 15000);
-    const syncTimer = window.setInterval(syncWithIdsDom, 1000);
+    const ageTimer = window.setInterval(updateCallAges, CALL_AGE_UPDATE_INTERVAL);
 
     // Expõe announceCall globalmente para integrações externas
     window.announceCall = announceCall;
@@ -632,224 +597,503 @@ const initCalls = (elements, options = {}) => {
         if (event.detail) announceCall(event.detail);
     });
 
+    const destroy = () => {
+        window.clearInterval(ageTimer);
+        window.clearTimeout(callTimeout);
+    };
+
     return {
         announceCall,
-        populateInitialCalls,
-        syncWithIdsDom,
+        setInitialCalls,
         updateCallAges,
-        timers: [ageTimer, syncTimer]
+        destroy,
+        timers: [ageTimer]
     };
 };
 
-// --- src/core/panel.js ---
+// --- core/src/components/audio.js ---
 // =============================================================
-// Núcleo do Painel Institucional (Ativação e Orquestração)
+// Serviço de Áudio e Voz Sintética (TTS + Chime)
 // =============================================================
 
 
+const initAudioService = (options = {}) => {
+    const {
+        enabled = true,
+        chimeUrl = DEFAULT_CHIME_URL,
+        rate = DEFAULT_AUDIO_RATE,
+        lang = DEFAULT_AUDIO_LANG,
+        phraseTemplate = "{name}, comparecer a {location}"
+    } = options;
 
-let painelInitialized = false;
-
-const activatePainelMode = async () => {
-    if (painelInitialized) return;
-    painelInitialized = true;
-
-    console.log("[Painel RBS] Painel #O95_id detectado! Ativando interface institucional do Projeto RBS...");
-
-    // Remove máscaras pendentes do UniGUI (ex: 'Validando login')
-    try {
-        document.querySelectorAll(".x-mask, .x-mask-msg").forEach((mask) => {
-            mask.style.display = "none";
-        });
-    } catch (e) {}
-
-    // Injeta CSS institucional desacoplado
-    injectStyles(CSS_URL);
-
-    // Marca o body para modo painel ativo
-    document.body.classList.add("rbs-active");
-
-    // Monta a interface do Projeto RBS a partir do template desacoplado
-    const rbsApp = await createPanelDOM(LOGO_PREFEITURA, LOGO_IDS, TEMPLATE_URL);
-    if (!document.getElementById("rbs-painel-app")) {
-        document.body.appendChild(rbsApp);
+    if (!enabled) {
+        return {
+            playCallAudio: () => {},
+            speak: () => {},
+            stop: () => {},
+            isEnabled: () => false
+        };
     }
 
-    // Elementos do Cabeçalho
-    const clockEl = document.getElementById("rbs-clock");
-    const dayOfWeekEl = document.getElementById("rbs-day-of-week");
-    const fullDateEl = document.getElementById("rbs-full-date");
-
-    // Define o nome da Unidade no Título
-    const savedUnit = sessionStorage.getItem("rbs_selected_unit");
-    const urlUnit = new URLSearchParams(window.location.search).get("unidade");
-    const activeUnit = savedUnit || urlUnit;
-
-    const titleEl = document.getElementById("rbs-unit-title");
-    if (titleEl) {
-        if (activeUnit) {
-            const formatted = activeUnit.toUpperCase().split(" - ")[1] || activeUnit.toUpperCase();
-            titleEl.textContent = formatted;
-        } else {
-            titleEl.textContent = "UNIDADE BÁSICA DE SAÚDE";
+    const speak = (text) => {
+        if (!("speechSynthesis" in window)) {
+            console.warn("[Painel Audio] SpeechSynthesis não suportado neste navegador.");
+            return;
         }
+
+        try {
+            window.speechSynthesis.cancel(); // Cancela chamadas pendentes anteriores
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = rate;
+            window.speechSynthesis.speak(utterance);
+        } catch (err) {
+            console.error("[Painel Audio] Erro ao reproduzir fala:", err);
+        }
+    };
+
+    const playCallAudio = (name, location) => {
+        if (!enabled || !name) return;
+
+        const cleanLoc = location || "Atendimento";
+        const textToSpeak = phraseTemplate
+            .replace("{name}", name)
+            .replace("{location}", cleanLoc);
+
+        if (!chimeUrl) {
+            speak(textToSpeak);
+            return;
+        }
+
+        try {
+            const chime = new Audio(chimeUrl);
+
+            chime.onended = () => {
+                speak(textToSpeak);
+            };
+
+            chime.play().catch((err) => {
+                console.warn("[Painel Audio] Alerta sonoro bloqueado ou offline. Falando diretamente...", err);
+                speak(textToSpeak);
+            });
+        } catch (e) {
+            speak(textToSpeak);
+        }
+    };
+
+    const stop = () => {
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+    };
+
+    return {
+        playCallAudio,
+        speak,
+        stop,
+        isEnabled: () => true
+    };
+};
+
+// --- core/src/core/panelEngine.js ---
+// =============================================================
+// Núcleo do Painel Institucional - Orquestrador Genérico
+// =============================================================
+
+
+
+class PanelEngine {
+    constructor() {
+        this.initialized = false;
+        this.config = {};
+        this.calls = null;
+        this.carousel = null;
+        this.audio = null;
+        this.elements = {};
     }
 
-    // Elementos de Chamada
-    const mainContainer = document.getElementById("rbs-main-container");
-    const callPresentation = document.getElementById("rbs-call-presentation");
-    const callingName = document.getElementById("rbs-calling-name");
-    const callingTicket = document.getElementById("rbs-calling-ticket");
-    const callingLocation = document.getElementById("rbs-calling-location");
-    const callsList = document.getElementById("rbs-calls-list");
+    async init(config = {}) {
+        if (this.initialized) return this;
+        this.initialized = true;
 
-    // Elementos do Carrossel de Notícias
-    const newsImage = document.getElementById("news-image");
-    const newsTitle = document.getElementById("news-title");
-    const newsSubtitle = document.getElementById("news-subtitle");
-    const progressIndicator = document.getElementById("rbs-progress-indicator");
-    const dotsContainer = document.getElementById("rbs-carousel-dots") || document.getElementById("carousel-dots");
-
-    // Fallbacks de imagens
-    const logoPrefImg = document.getElementById("rbs-logo-pref");
-    if (logoPrefImg) {
-        logoPrefImg.onerror = () => {
-            logoPrefImg.src = LOGO_PREFEITURA_FALLBACK;
+        this.config = {
+            logoPrefeitura: config.logoPrefeitura || LOGO_PREFEITURA,
+            logoPrefeituraFallback: config.logoPrefeituraFallback || LOGO_PREFEITURA_FALLBACK,
+            logoSistema: config.logoSistema || "",
+            systemName: config.systemName || "Painel Institucional",
+            cssUrl: config.cssUrl || CSS_URL,
+            templateUrl: config.templateUrl || TEMPLATE_URL,
+            rssUrl: config.rssUrl || RSS_URL,
+            defaultUnitTitle: config.defaultUnitTitle || "UNIDADE DE ATENDIMENTO",
+            callDuration: config.callDuration || CALL_PRESENTATION_DURATION,
+            enableAudio: Boolean(config.enableAudio),
+            audioChimeUrl: config.audioChimeUrl || DEFAULT_CHIME_URL,
+            audioRate: config.audioRate || DEFAULT_AUDIO_RATE,
+            audioLang: config.audioLang || DEFAULT_AUDIO_LANG,
+            phraseTemplate: config.phraseTemplate || "{name}, comparecer a {location}",
+            ...config
         };
-    }
 
-    if (newsImage) {
-        newsImage.onerror = () => {
-            newsImage.src = DEFAULT_IMG_FACHADA;
+        console.log(`[Painel Core] Inicializando interface para: ${this.config.systemName}...`);
+
+        // 1. Injeta CSS institucional
+        injectStyles(this.config.cssUrl);
+
+        // 2. Marca o body
+        document.body.classList.add("rbs-active");
+
+        // 3. Monta a interface do Painel a partir do template desacoplado
+        const rbsApp = await createPanelDOM({
+            logoPrefeitura: this.config.logoPrefeitura,
+            logoSistema: this.config.logoSistema,
+            systemName: this.config.systemName,
+            templateUrl: this.config.templateUrl
+        });
+
+        if (!document.getElementById("rbs-painel-app")) {
+            document.body.appendChild(rbsApp);
+        }
+
+        // 4. Mapeamento de Elementos da Interface
+        this.elements = {
+            clockEl: document.getElementById("rbs-clock"),
+            dayOfWeekEl: document.getElementById("rbs-day-of-week"),
+            fullDateEl: document.getElementById("rbs-full-date"),
+            titleEl: document.getElementById("rbs-unit-title"),
+            mainContainer: document.getElementById("rbs-main-container"),
+            callPresentation: document.getElementById("rbs-call-presentation"),
+            callingName: document.getElementById("rbs-calling-name"),
+            callingTicket: document.getElementById("rbs-calling-ticket"),
+            callingLocation: document.getElementById("rbs-calling-location"),
+            callsList: document.getElementById("rbs-calls-list"),
+            newsImage: document.getElementById("news-image"),
+            newsTitle: document.getElementById("news-title"),
+            newsSubtitle: document.getElementById("news-subtitle"),
+            progressIndicator: document.getElementById("rbs-progress-indicator"),
+            dotsContainer: document.getElementById("rbs-carousel-dots") || document.getElementById("carousel-dots"),
+            logoPrefImg: document.getElementById("rbs-logo-pref")
         };
-    }
 
-    // 1. Inicializa o Relógio
-    initClock(clockEl, dayOfWeekEl, fullDateEl);
+        // Fallback do Brasão
+        if (this.elements.logoPrefImg) {
+            this.elements.logoPrefImg.onerror = () => {
+                this.elements.logoPrefImg.src = this.config.logoPrefeituraFallback;
+            };
+        }
 
-    // 2. Inicializa o Carrossel de Notícias
-    const carousel = initCarousel(
-        { newsImage, newsTitle, newsSubtitle, progressIndicator, dotsContainer, mainContainer },
-        INITIAL_SLIDES
-    );
+        // Define o Título Padrão
+        if (this.elements.titleEl) {
+            this.elements.titleEl.textContent = this.config.defaultUnitTitle;
+        }
 
-    // 3. Inicializa as Chamadas e Sincronização UniGUI
-    const calls = initCalls(
-        { mainContainer, callPresentation, callingName, callingTicket, callingLocation, callsList },
-        { onCallEnd: () => carousel.adjustLines() }
-    );
+        // 5. Inicializa o Relógio
+        initClock(this.elements.clockEl, this.elements.dayOfWeekEl, this.elements.fullDateEl);
 
-    // 4. Integração com Feed RSS
-    const loadRss = async () => {
-        const items = await fetchRssNews(RSS_URL, FALLBACK_IMAGES);
-        if (items && items.length > 0) {
-            carousel.setSlides(items);
-            console.log(`[Painel RBS] ${items.length} notícias atualizadas via RSS.`);
-        } else {
-            // Fallback para título que já estiver na tela do IDS se houver
-            const idsNewsTitle = document.getElementById("O200_id");
-            if (idsNewsTitle && idsNewsTitle.textContent.trim()) {
-                const currentSlides = carousel.getSlides();
-                if (currentSlides && currentSlides.length > 0) {
-                    currentSlides[0].title = idsNewsTitle.textContent.trim();
-                    carousel.setSlides(currentSlides);
+        // 6. Inicializa o Serviço de Áudio
+        this.audio = initAudioService({
+            enabled: this.config.enableAudio,
+            chimeUrl: this.config.audioChimeUrl,
+            rate: this.config.audioRate,
+            lang: this.config.audioLang,
+            phraseTemplate: this.config.phraseTemplate
+        });
+
+        // 7. Inicializa o Carrossel de Notícias
+        this.carousel = initCarousel(
+            {
+                newsImage: this.elements.newsImage,
+                newsTitle: this.elements.newsTitle,
+                newsSubtitle: this.elements.newsSubtitle,
+                progressIndicator: this.elements.progressIndicator,
+                dotsContainer: this.elements.dotsContainer,
+                mainContainer: this.elements.mainContainer
+            },
+            INITIAL_SLIDES
+        );
+
+        // 8. Inicializa Gerenciador de Chamadas
+        this.calls = initCalls(
+            {
+                mainContainer: this.elements.mainContainer,
+                callPresentation: this.elements.callPresentation,
+                callingName: this.elements.callingName,
+                callingTicket: this.elements.callingTicket,
+                callingLocation: this.elements.callingLocation,
+                callsList: this.elements.callsList
+            },
+            {
+                presentationDuration: this.config.callDuration,
+                onCallEnd: () => this.carousel && this.carousel.adjustLines(),
+                onCallAnnounced: (call) => {
+                    if (this.config.enableAudio && this.audio) {
+                        this.audio.playCallAudio(call.name, call.location);
+                    }
                 }
             }
-        }
-    };
+        );
 
-    loadRss();
-    window.setInterval(loadRss, RSS_REFRESH_INTERVAL);
+        // 9. Carga do Feed RSS
+        const loadRss = async () => {
+            const items = await fetchRssNews(this.config.rssUrl, FALLBACK_IMAGES);
+            if (items && items.length > 0) {
+                this.carousel.setSlides(items);
+            }
+        };
 
-    // 5. Observa atualizações de chamadas do IDS Saúde via MutationObserver
-    const panelObserver = new MutationObserver(() => {
-        calls.syncWithIdsDom();
-    });
+        loadRss();
+        window.setInterval(loadRss, RSS_REFRESH_INTERVAL);
 
-    panelObserver.observe(document.body, {
-        childList: true,
-        subtree: true,
-        characterData: true,
-        attributes: true,
-        attributeFilter: ["class", "style", "aria-hidden", "aria-expanded"]
-    });
-};
-
-// --- src/core/stateObserver.js ---
-// =============================================================
-// Monitoramento do Ciclo de Vida (Login -> Painel)
-// =============================================================
-
-const initLoginCapture = () => {
-    const recordUnit = (val) => {
-        if (!val || typeof val !== "string") return;
-        const clean = val.trim();
-        if (clean && !clean.toLowerCase().includes("filtro")) {
+        // 10. Conecta o Adaptador Específico do Sistema
+        if (this.config.adapter && typeof this.config.adapter.init === "function") {
             try {
-                sessionStorage.setItem("rbs_selected_unit", clean);
-                console.log(`[Painel RBS] Unidade capturada: "${clean}"`);
-            } catch (e) {}
+                this.config.adapter.init(this);
+            } catch (err) {
+                console.error("[Painel Core] Erro ao inicializar adapter:", err);
+            }
         }
-    };
 
-    // Escuta passiva de alteração no campo de pesquisa/unidade
-    document.addEventListener("change", (e) => {
-        if (e.target && e.target.id && e.target.id.includes("O3F") && e.target.value) {
-            recordUnit(e.target.value);
-        }
-    }, true);
-
-    // Escuta passiva de seleção no dropdown ExtJS
-    document.addEventListener("click", (e) => {
-        const item = e.target.closest && e.target.closest(".x-boundlist-item");
-        if (item && item.textContent) {
-            recordUnit(item.textContent);
-        }
-    }, true);
-};
-
-const initLoginObserver = (onPanelReady) => {
-    const checkState = () => {
-        // Se #O95_id existir, o login já ocorreu e o painel principal foi montado pelo UniGUI
-        if (document.getElementById("O95_id") !== null) {
-            onPanelReady();
-        }
-    };
-
-    // 1. Checagem imediata
-    checkState();
-
-    // 2. Observador de mutações para detectar criação do painel após login
-    const targetNode = document.body || document.documentElement;
-    if (targetNode) {
-        const stateObserver = new MutationObserver(() => {
-            checkState();
-        });
-
-        stateObserver.observe(targetNode, {
-            childList: true,
-            subtree: true
-        });
+        return this;
     }
 
-    // 3. Verificação de segurança periódica a cada 500ms
-    const safetyTimer = window.setInterval(checkState, 500);
+    setUnitTitle(title) {
+        if (this.elements.titleEl && title) {
+            this.elements.titleEl.textContent = title.toUpperCase();
+        }
+    }
 
-    return { checkState, safetyTimer };
+    announceCall(callData) {
+        if (this.calls) {
+            this.calls.announceCall(callData);
+        }
+    }
+
+    setInitialCalls(callsArray) {
+        if (this.calls) {
+            this.calls.setInitialCalls(callsArray);
+        }
+    }
+
+    playAudio(name, location) {
+        if (this.audio) {
+            this.audio.playCallAudio(name, location);
+        }
+    }
+}
+
+// Instância singleton padrão exportada
+const panelEngine = new PanelEngine();
+
+// --- src/adapters/idsAdapter.js ---
+// =============================================================
+// Adaptador do Sistema IDS Saúde (UniGUI / ExtJS)
+// =============================================================
+
+
+const RECENT_CALL_PAIRS = [
+    { nameId: "O249_id", locId: "O251_id", minutesAgo: 2 },
+    { nameId: "O265_id", locId: "O269_id", minutesAgo: 5 },
+    { nameId: "O281_id", locId: "O285_id", minutesAgo: 8 }
+];
+
+const idsAdapter = {
+    name: "IDS Saúde Adapter",
+
+    initLoginCapture() {
+        const recordUnit = (val) => {
+            if (!val || typeof val !== "string") return;
+            const clean = val.trim();
+            if (clean && !clean.toLowerCase().includes("filtro")) {
+                try {
+                    sessionStorage.setItem("rbs_selected_unit", clean);
+                    console.log(`[Painel IDS] Unidade capturada no login: "${clean}"`);
+                } catch (e) {}
+            }
+        };
+
+        // Escuta passiva de alteração no campo de pesquisa/unidade
+        document.addEventListener("change", (e) => {
+            if (e.target && e.target.id && e.target.id.includes("O3F") && e.target.value) {
+                recordUnit(e.target.value);
+            }
+        }, true);
+
+        // Escuta passiva de seleção no dropdown ExtJS
+        document.addEventListener("click", (e) => {
+            const item = e.target.closest && e.target.closest(".x-boundlist-item");
+            if (item && item.textContent) {
+                recordUnit(item.textContent);
+            }
+        }, true);
+    },
+
+    waitForPanel(onPanelReady) {
+        let ready = false;
+        const checkState = () => {
+            if (ready) return;
+            // Se #O95_id existir, o login já ocorreu e o painel principal foi montado pelo UniGUI
+            if (document.getElementById("O95_id") !== null) {
+                ready = true;
+                if (safetyTimer) window.clearInterval(safetyTimer);
+                onPanelReady();
+            }
+        };
+
+        checkState();
+
+        const targetNode = document.body || document.documentElement;
+        if (targetNode) {
+            const observer = new MutationObserver(() => checkState());
+            observer.observe(targetNode, { childList: true, subtree: true });
+        }
+
+        const safetyTimer = window.setInterval(checkState, 500);
+    },
+
+    init(engine) {
+        console.log("[Painel IDS] Inicializando observador e sincronizador de chamadas UniGUI...");
+
+        // 1. Remove máscaras pendentes do UniGUI
+        try {
+            document.querySelectorAll(".x-mask, .x-mask-msg").forEach((mask) => {
+                mask.style.display = "none";
+            });
+        } catch (e) {}
+
+        // 2. Define o Título da Unidade
+        const savedUnit = sessionStorage.getItem("rbs_selected_unit");
+        const urlUnit = new URLSearchParams(window.location.search).get("unidade");
+        const activeUnit = savedUnit || urlUnit;
+
+        if (activeUnit) {
+            const formatted = activeUnit.toUpperCase().split(" - ")[1] || activeUnit.toUpperCase();
+            engine.setUnitTitle(formatted);
+        } else {
+            engine.setUnitTitle("UNIDADE BÁSICA DE SAÚDE");
+        }
+
+        // 3. Extrai chamadas iniciais do rodapé do IDS
+        let lastCalledName = "";
+        let lastCall1Text = "";
+
+        const initialCallingEl = document.getElementById("O113_id");
+        if (initialCallingEl) {
+            lastCalledName = initialCallingEl.textContent.trim();
+        }
+
+        const initialCall1El = document.getElementById("O249_id");
+        if (initialCall1El) {
+            const initialCall1Name = initialCall1El.textContent.trim();
+            if (isValidPatientName(initialCall1Name)) {
+                lastCall1Text = initialCall1Name;
+            }
+        }
+
+        const populateInitialCalls = () => {
+            const calls = [];
+            RECENT_CALL_PAIRS.forEach((pair) => {
+                const nameEl = document.getElementById(pair.nameId);
+                const locEl = document.getElementById(pair.locId);
+                const name = nameEl ? nameEl.textContent.trim() : "";
+                const rawLoc = locEl ? locEl.textContent.trim() : "";
+
+                if (isValidPatientName(name)) {
+                    const parsed = parseDestination(rawLoc);
+                    const location = isValidLocation(parsed.location) ? parsed.location : "CONSULTÓRIO";
+                    const calledAt = Date.now() - pair.minutesAgo * 60000;
+                    calls.push({
+                        name,
+                        location,
+                        calledAt,
+                        timeStr: parsed.timeStr
+                    });
+                }
+            });
+
+            if (calls.length > 0) {
+                engine.setInitialCalls(calls);
+            }
+        };
+
+        populateInitialCalls();
+
+        // 4. Sincronização e detecção contínua com o DOM do IDS UniGUI
+        const syncWithIdsDom = () => {
+            // A. Aba de chamada em destaque (#OF3_id)
+            const callingTab = document.getElementById("OF3_id");
+            const callingNameEl = document.getElementById("O113_id");
+            const callingLocEl = document.getElementById("O137_id");
+            const callingTicketEl = document.getElementById("O117_id");
+
+            const isCallingTabVisible =
+                callingTab &&
+                !callingTab.classList.contains("x-hidden-offsets") &&
+                callingTab.getAttribute("aria-hidden") !== "true" &&
+                callingTab.style.display !== "none" &&
+                callingTab.style.visibility !== "hidden";
+
+            const currentName = callingNameEl ? callingNameEl.textContent.trim() : "";
+
+            if (isValidPatientName(currentName)) {
+                if ((isCallingTabVisible || currentName !== lastCalledName) && currentName !== lastCalledName) {
+                    lastCalledName = currentName;
+                    const rawLoc = callingLocEl ? callingLocEl.textContent.trim() : "";
+                    const parsed = parseDestination(rawLoc);
+                    const loc = isValidLocation(parsed.location) ? parsed.location : "CONSULTÓRIO";
+                    const ticket = callingTicketEl ? callingTicketEl.textContent.trim() : "";
+                    engine.announceCall({ name: currentName, location: loc, ticket });
+                }
+            } else if (currentName) {
+                lastCalledName = currentName;
+            }
+
+            // B. Sincroniza lista de últimas chamadas do rodapé
+            const call1NameEl = document.getElementById("O249_id");
+            const call1Name = call1NameEl ? call1NameEl.textContent.trim() : "";
+
+            if (isValidPatientName(call1Name) && call1Name !== lastCall1Text) {
+                lastCall1Text = call1Name;
+                populateInitialCalls();
+            }
+        };
+
+        // Observa mutações no documento
+        const panelObserver = new MutationObserver(() => syncWithIdsDom());
+        panelObserver.observe(document.body, {
+            childList: true,
+            subtree: true,
+            characterData: true,
+            attributes: true,
+            attributeFilter: ["class", "style", "aria-hidden", "aria-expanded"]
+        });
+
+        window.setInterval(syncWithIdsDom, 1000);
+    }
 };
 
 // --- src/main.js ---
 // =============================================================
-// Main - Orquestrador Principal da Extensão (Projeto RBS)
+// Main - Orquestrador Principal da Extensão (IDS Saúde)
 // =============================================================
 
 
-console.log("[Painel RBS] Módulos da extensão carregados com sucesso.");
+console.log("[Painel IDS Saúde] Módulos da extensão carregados com sucesso.");
 
 // 1. Inicia a captura passiva da unidade selecionada na tela de login
-initLoginCapture();
+idsAdapter.initLoginCapture();
 
-// 2. Monitora o estado de autenticação para ativar o painel assim que o login for concluído
-initLoginObserver(activatePainelMode);
+// 2. Aguarda a montagem do painel após o login e inicializa o core
+idsAdapter.waitForPanel(async () => {
+    const logoSistema = typeof chrome !== "undefined" && chrome.runtime?.getURL
+        ? chrome.runtime.getURL("assets/images/logo-ids.png")
+        : "assets/images/logo-ids.png";
+
+    await panelEngine.init({
+        systemName: "IDS Saúde",
+        logoSistema: logoSistema,
+        defaultUnitTitle: "UNIDADE BÁSICA DE SAÚDE",
+        enableAudio: false,
+        adapter: idsAdapter
+    });
+});
 
 })();

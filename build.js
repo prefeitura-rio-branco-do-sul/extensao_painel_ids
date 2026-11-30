@@ -8,30 +8,40 @@ const path = require('path');
 
 function build() {
     const rootDir = __dirname;
-    console.log('[Build] Gerando bundle a partir de src/ e templates/...');
+    console.log('[Build IDS] Gerando bundle a partir de core/ e src/...');
 
-    // 1. Lê o template desacoplado panel.html
-    const templatePath = path.join(rootDir, 'templates', 'panel.html');
+    // 1. Lê o template desacoplado panel.html (suporta core/ ou raiz)
+    let templatePath = path.join(rootDir, 'core', 'templates', 'panel.html');
+    if (!fs.existsSync(templatePath)) {
+        templatePath = path.join(rootDir, 'templates', 'panel.html');
+    }
+
     const templateContent = fs.readFileSync(templatePath, 'utf8');
     const templateInjection = `\n// --- Inlined templates/panel.html ---\nwindow.__RBS_PANEL_TEMPLATE__ = ${JSON.stringify(templateContent)};\n`;
 
     // 2. Arquivos fonte em ordem de dependência
+    const coreDir = fs.existsSync(path.join(rootDir, 'core')) ? path.join(rootDir, 'core') : rootDir;
+
     const files = [
-        path.join(rootDir, 'src', 'config', 'constants.js'),
-        path.join(rootDir, 'src', 'utils', 'formatters.js'),
-        path.join(rootDir, 'src', 'utils', 'validation.js'),
-        path.join(rootDir, 'src', 'utils', 'dom.js'),
-        path.join(rootDir, 'src', 'services', 'rssService.js'),
-        path.join(rootDir, 'src', 'components', 'clock.js'),
-        path.join(rootDir, 'src', 'components', 'carousel.js'),
-        path.join(rootDir, 'src', 'components', 'calls.js'),
-        path.join(rootDir, 'src', 'core', 'panel.js'),
-        path.join(rootDir, 'src', 'core', 'stateObserver.js'),
+        path.join(coreDir, 'src', 'config', 'constants.js'),
+        path.join(coreDir, 'src', 'utils', 'formatters.js'),
+        path.join(coreDir, 'src', 'utils', 'validation.js'),
+        path.join(coreDir, 'src', 'utils', 'dom.js'),
+        path.join(coreDir, 'src', 'services', 'rssService.js'),
+        path.join(coreDir, 'src', 'components', 'clock.js'),
+        path.join(coreDir, 'src', 'components', 'carousel.js'),
+        path.join(coreDir, 'src', 'components', 'calls.js'),
+        path.join(coreDir, 'src', 'components', 'audio.js'),
+        path.join(coreDir, 'src', 'core', 'panelEngine.js'),
+        path.join(rootDir, 'src', 'adapters', 'idsAdapter.js'),
         path.join(rootDir, 'src', 'main.js')
     ];
 
     let combined = templateInjection;
     files.forEach(file => {
+        if (!fs.existsSync(file)) {
+            throw new Error(`Arquivo não encontrado para build: ${file}`);
+        }
         let code = fs.readFileSync(file, 'utf8');
         // Remove import statements
         code = code.replace(/import\s+[^;]+;\r?\n/g, '');
@@ -43,7 +53,7 @@ function build() {
 
     const bundle = `// =============================================================
 // Extensão Painel IDS Saúde - Rio Branco do Sul
-// Bundle standalone gerado automaticamente a partir de src/
+// Bundle standalone gerado automaticamente a partir de core/ e src/
 // =============================================================
 (() => {
 ${combined}
@@ -57,7 +67,7 @@ ${combined}
 
     const outPath = path.join(distDir, 'bundle.js');
     fs.writeFileSync(outPath, bundle, 'utf8');
-    console.log(`[Build] Sucesso! ${outPath} (${bundle.length} bytes)`);
+    console.log(`[Build IDS] Sucesso! ${outPath} (${bundle.length} bytes)`);
 }
 
 build();

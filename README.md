@@ -22,53 +22,35 @@ O objetivo desta extensão é modernizar a apresentação visual do painel eletr
 ## Estrutura do Repositório
 
 ```text
-extensao_painel_ids_estilo/
+extensao_painel_ids/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                 # Pipeline de validação contínua no GitHub Actions
+├── .gitmodules                    # Registro do submódulo Git (painel_extensao_core)
+├── core/                          # Submódulo Git: painel_extensao_core
+│   ├── assets/
+│   │   ├── css/                   # Folhas de estilo modularizadas compartilhadas
+│   │   └── images/                # Brasão e imagens institucionais compartilhadas
+│   ├── src/                       # Componentes de áudio, chamadas, relógio, RSS e Engine
+│   └── templates/                 # Template semântico desacoplado do painel
 ├── assets/
-│   ├── css/                       # Folhas de estilo modularizadas (100% viewport)
-│   │   ├── calls.css              # Destaque de chamada ativa e lista de histórico
-│   │   ├── header.css             # Cabeçalho superior, logos, título e relógio
-│   │   ├── layout.css             # Estrutura de base e overlay tela cheia
-│   │   ├── news.css               # Card de notícias, carrossel e barra de progresso
-│   │   ├── painel.css             # Folha principal agregadora
-│   │   └── responsive.css         # Regras de adaptação para diferentes telas
-│   └── images/                    # Recursos visuais e logotipos institucionais
-│       ├── brasao-rio-branco.png  # Brasão oficial do município
-│       ├── fallback-1.jpeg        # Imagem de contingência 1 (Fachada da Prefeitura)
-│       ├── fallback-2.jpeg        # Imagem de contingência 2 (Ações municipais)
-│       └── logo-ids.png           # Logotipo do sistema IDS
+│   └── images/                    # Recursos visuais específicos (logo-ids.png)
+│       └── logo-ids.png           # Logotipo do sistema IDS Saúde
 ├── dist/
 │   └── bundle.js                  # Script consolidado para execução offline
 ├── scripts/
 │   └── pack.js                    # Utilitário para geração do pacote .crx, .pem e updates.xml
 ├── src/
-│   ├── components/                # Componentes da interface
-│   │   ├── calls.js               # Gestão de chamadas e histórico
-│   │   ├── carousel.js            # Carrossel e rotação de notícias
-│   │   └── clock.js               # Relógio e formatação de datas
-│   ├── config/
-│   │   └── constants.js           # Constantes e caminhos de recursos
-│   ├── core/
-│   │   ├── panel.js               # Inicialização e orquestração do painel
-│   │   └── stateObserver.js       # Observador de login e transição de telas
-│   ├── services/
-│   │   └── rssService.js          # Consumo e sanitização do feed RSS
-│   ├── utils/
-│   │   ├── dom.js                 # Manipulação do DOM e injeção do template
-│   │   ├── formatters.js          # Formatadores de texto e tempo
-│   │   └── validation.js          # Validação e filtros de chamadas
-│   └── main.js                    # Ponto de entrada modular
-├── templates/
-│   └── panel.html                 # Template semântico desacoplado do painel
+│   ├── adapters/
+│   │   └── idsAdapter.js          # Adaptador específico para o sistema IDS Saúde
+│   └── main.js                    # Inicialização e injeção com PanelEngine
 ├── .gitattributes                 # Normalização de quebras de linha no Git
 ├── .gitignore                     # Arquivos ignorados pelo controle de versão
 ├── build.js                       # Script de geração do bundle
 ├── CHANGELOG.md                   # Histórico detalhado de versões
 ├── content.js                     # Entrypoint Manifest V3 da extensão
 ├── CONTRIBUTING.md                # Diretrizes de desenvolvimento para o time
-├── extensao_painel_ids_estilo.crx # Extensão empacotada pronta para distribuição
+├── extensao_painel_ids.crx        # Extensão empacotada pronta para distribuição
 ├── key.pem                        # Chave privada RSA (mantém o ID da extensão fixo)
 ├── LICENSE                        # Termos de uso e licença institucional
 ├── manifest.json                  # Manifesto da extensão Manifest V3
@@ -88,7 +70,7 @@ Ideal para manutenção, desenvolvimento ou testes rápidos:
 1. Abra o Google Chrome e acesse `chrome://extensions/`.
 2. Ative a chave **Modo do desenvolvedor** no canto superior direito.
 3. Clique em **Carregar sem compactação** (Load unpacked).
-4. Selecione a pasta raiz deste repositório (`extensao_painel_ids_estilo`).
+4. Selecione a pasta raiz deste repositório (`extensao_painel_ids`).
 5. Acesse a URL do painel da sua unidade (`https://riobrancodosul-saude.ids.inf.br/riobrancodosul/painel/idspaiele.dll`).
 6. Faça o login normalmente. Assim que a tela do painel abrir, o tema institucional será ativado automaticamente.
 
@@ -96,12 +78,12 @@ Ideal para manutenção, desenvolvimento ou testes rápidos:
 
 ### Método 2: Instalação via Pacote `.crx`
 
-O arquivo `extensao_painel_ids_estilo.crx` gerado já está assinado digitalmente com a chave privada `key.pem`.
+O arquivo `extensao_painel_ids.crx` gerado já está assinado digitalmente com a chave privada `key.pem`.
 
 #### Instalação manual:
 1. Abra o Chrome e acesse `chrome://extensions/`.
 2. Certifique-se de que o **Modo do desenvolvedor** está ativo.
-3. Arraste e solte o arquivo `extensao_painel_ids_estilo.crx` diretamente dentro da página de extensões.
+3. Arraste e solte o arquivo `extensao_painel_ids.crx` diretamente dentro da página de extensões.
 4. Confirme a instalação na caixa de diálogo do Chrome.
 
 #### Instalação corporativa via Política de Grupo (GPO / Registro do Windows):
@@ -110,7 +92,7 @@ Para computadores gerenciados nas salas de atendimento das unidades de saúde, a
 - **Chave de Registro**:
   ```text
   [HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist]
-  "1"="gclbcjhjbpibjakacaakcgdomkkefmaj;https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids_estilo/main/updates.xml"
+  "1"="gclbcjhjbpibjakacaakcgdomkkefmaj;https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids/main/updates.xml"
   ```
 
 ---
@@ -153,7 +135,7 @@ Para subir este repositório no GitHub:
    ```
 3. Conecte ao repositório remoto no GitHub:
    ```bash
-   git remote add origin https://github.com/prefeitura-rio-branco-do-sul/extensao_painel_ids_estilo.git
+   git remote add origin https://github.com/prefeitura-rio-branco-do-sul/extensao_painel_ids.git
    ```
 4. Envie as alterações:
    ```bash

@@ -26,7 +26,7 @@ const manifestPath = path.join(rootDir, 'manifest.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const version = manifest.version || '1.0';
 const extName = manifest.name || 'Extensao Painel IDS';
-const crxFilename = 'extensao_painel_ids_estilo.crx';
+const crxFilename = 'extensao_painel_ids.crx';
 
 // 3. Obtém ou gera a chave privada RSA (2048-bit)
 const keyPath = path.join(rootDir, 'key.pem');
@@ -58,7 +58,7 @@ const crxIdRaw = sha256Pub.subarray(0, 16);
 const extensionId = crxIdRaw.toString('hex').split('').map(c => String.fromCharCode(parseInt(c, 16) + 97)).join('');
 
 // 5. Coleta todos os arquivos necessários para a extensão
-const includeDirs = ['assets', 'dist', 'src', 'templates'];
+const includeDirs = ['assets', 'dist', 'src', 'core'];
 const includeFiles = ['manifest.json', 'content.js'];
 
 function getFilesRecursively(dir, baseDir = '') {
@@ -236,7 +236,7 @@ const updateXmlPath = path.join(rootDir, 'updates.xml');
 const updateXml = `<?xml version='1.0' encoding='UTF-8'?>
 <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
   <app appid='${extensionId}'>
-    <updatecheck codebase='https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids_estilo/main/${crxFilename}' version='${version}' />
+    <updatecheck codebase='https://raw.githubusercontent.com/prefeitura-rio-branco-do-sul/extensao_painel_ids/main/${crxFilename}' version='${version}' />
   </app>
 </gupdate>
 `;
