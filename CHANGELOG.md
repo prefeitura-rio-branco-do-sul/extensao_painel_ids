@@ -2,6 +2,11 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.3.4] - 2026-12-01
+
+### Corrigido
+- Atualizado submódulo `painel_extensao_core` com `line-height: normal` no título da unidade (`header.css`).
+
 ## [1.3.3] - 2026-12-01
 
 ### Modificado
