@@ -2,6 +2,13 @@
 
 Todas as modificações notáveis neste projeto são documentadas neste arquivo.
 
+## [1.3.3] - 2026-12-01
+
+### Modificado
+- Atualizado submódulo `painel_extensao_core` para a versão `1.1.0` (suporte multi-sistema, truncamento de títulos/nomes e Top Layer de Fullscreen).
+- Movidas regras CSS específicas do UniGUI/ExtJS (`#O95_id` e `canvas`) do core para `assets/css/ids.css`.
+- Adicionado `submodules: recursive` no workflow CI do GitHub Actions (`.github/workflows/ci.yml`).
+
 ## [1.3.2] - 2026-11-30
 
 ### Corrigido

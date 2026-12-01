@@ -95,7 +95,7 @@ const formatCallAge = (calledAt, fallbackTime = "") => {
 };
 
 const parseDestination = (raw) => {
-    if (!raw) return { location: "CONSULTÓRIO", timeStr: "" };
+    if (!raw) return { location: "ATENDIMENTO", timeStr: "" };
     let clean = raw.replace(/^comparecer\s+[àa]\s*:\s*/i, "").trim();
     const match = clean.match(/^(.*?)\s*-\s*(\d{1,2}:\d{2})$/);
     if (match) {
@@ -135,7 +135,8 @@ const isValidPatientName = (name) => {
 const isValidLocation = (loc) => {
     if (!loc || typeof loc !== "string") return false;
     const clean = loc.trim();
-    if (clean.length < 2) return false;
+    if (clean.length < 1) return false;
+    if (/^[\s\-._+*#?!/\\()]+$/.test(clean)) return false;
     const lower = clean.toLowerCase();
     if (lower.includes("inicializ") || lower.includes("carreg") || lower.includes("aguard")) return false;
     if (lower.includes("local atend") || lower.includes("local de atend")) return false;
@@ -313,6 +314,11 @@ const createPanelDOM = async (param1, param2, param3) => {
             .replace(/\{\{LOGO_SISTEMA\}\}/g, logoSistema)
             .replace(/\{\{LOGO_IDS\}\}/g, logoSistema)
             .replace(/\{\{NOME_SISTEMA\}\}/g, nomeSistema);
+
+        if (!logoSistema) {
+            const logoContainer = root.querySelector("#rbs-logo-sistema-container");
+            if (logoContainer) logoContainer.style.display = "none";
+        }
     } else {
         console.error("[Painel Core] Nenhum template HTML encontrado para inicializar o painel.");
     }
@@ -323,9 +329,11 @@ const createPanelDOM = async (param1, param2, param3) => {
 const createHistoryItem = (name, location, calledAt, timeStr = "", active = false) => {
     const item = document.createElement("li");
     item.className = `call-item${active ? " active" : ""}`;
-    item.dataset.calledAt = String(calledAt);
+    if (calledAt !== null && calledAt !== undefined && !Number.isNaN(Number(calledAt))) {
+        item.dataset.calledAt = String(calledAt);
+    }
     item.dataset.location = location;
-    item.dataset.timeStr = timeStr;
+    item.dataset.timeStr = timeStr || "";
 
     const patient = document.createElement("span");
     patient.className = "patient-name";
@@ -333,8 +341,8 @@ const createHistoryItem = (name, location, calledAt, timeStr = "", active = fals
 
     const destination = document.createElement("span");
     destination.className = "call-location";
-    const ageLabel = timeStr || formatCallAge(calledAt, timeStr);
-    destination.textContent = `${location} • ${ageLabel}`;
+    const ageLabel = timeStr || (calledAt ? formatCallAge(calledAt, timeStr) : "");
+    destination.textContent = ageLabel ? `${location} • ${ageLabel}` : location;
 
     item.append(patient, destination);
     return item;
@@ -598,7 +606,8 @@ const initCalls = (elements, options = {}) => {
             const timeStr = item.dataset.timeStr;
             const locEl = item.querySelector(".call-location");
             if (locEl) {
-                locEl.textContent = `${location} • ${formatCallAge(calledAt, timeStr)}`;
+                const ageLabel = formatCallAge(calledAt, timeStr);
+                locEl.textContent = ageLabel ? `${location} • ${ageLabel}` : location;
             }
         });
     };
@@ -642,7 +651,13 @@ const initCalls = (elements, options = {}) => {
             callsList.querySelectorAll(".current-call").forEach((el) => el.classList.remove("current-call"));
             callsList.querySelectorAll(".call-item.active").forEach((el) => el.classList.remove("active"));
 
-            const historyItem = createHistoryItem(name, location, call.timestamp || Date.now(), parsed.timeStr || "", true);
+            const historyItem = createHistoryItem(
+                name,
+                location,
+                call.timestamp || Date.now(),
+                call.timeStr || parsed.timeStr || "",
+                true
+            );
             historyItem.classList.add("current-call");
             callsList.prepend(historyItem);
 
@@ -680,7 +695,7 @@ const initCalls = (elements, options = {}) => {
             if (!c || !isValidPatientName(c.name)) return;
             const parsed = parseDestination(c.location || "");
             const location = isValidLocation(parsed.location) ? parsed.location : (isValidLocation(c.location) ? c.location : "ATENDIMENTO");
-            const calledAt = c.calledAt || c.timestamp || Date.now();
+            const calledAt = c.calledAt !== undefined ? c.calledAt : (c.timestamp !== undefined ? c.timestamp : null);
             const timeStr = c.timeStr || parsed.timeStr || "";
 
             const item = createHistoryItem(c.name, location, calledAt, timeStr, idx === 0);
@@ -734,6 +749,8 @@ const initAudioService = (options = {}) => {
         };
     }
 
+    let activeChime = null;
+
     const speak = (text) => {
         if (!("speechSynthesis" in window)) {
             console.warn("[Painel Audio] SpeechSynthesis não suportado neste navegador.");
@@ -751,6 +768,21 @@ const initAudioService = (options = {}) => {
         }
     };
 
+    const stop = () => {
+        if (activeChime) {
+            try {
+                activeChime.onended = null;
+                activeChime.onerror = null;
+                activeChime.pause();
+                activeChime.currentTime = 0;
+            } catch (_) {}
+            activeChime = null;
+        }
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+    };
+
     const playCallAudio = (name, location) => {
         if (!enabled || !name) return;
 
@@ -759,30 +791,42 @@ const initAudioService = (options = {}) => {
             .replace("{name}", name)
             .replace("{location}", cleanLoc);
 
+        stop();
+
         if (!chimeUrl) {
             speak(textToSpeak);
             return;
         }
 
+        let spoken = false;
+        const speakOnce = () => {
+            if (spoken) return;
+            spoken = true;
+            speak(textToSpeak);
+        };
+
         try {
             const chime = new Audio(chimeUrl);
+            activeChime = chime;
 
             chime.onended = () => {
-                speak(textToSpeak);
+                if (activeChime === chime) activeChime = null;
+                speakOnce();
+            };
+
+            chime.onerror = () => {
+                if (activeChime === chime) activeChime = null;
+                console.warn("[Painel Audio] Erro ao carregar arquivo de alerta sonoro. Falando diretamente...");
+                speakOnce();
             };
 
             chime.play().catch((err) => {
+                if (activeChime === chime) activeChime = null;
                 console.warn("[Painel Audio] Alerta sonoro bloqueado ou offline. Falando diretamente...", err);
-                speak(textToSpeak);
+                speakOnce();
             });
         } catch (e) {
-            speak(textToSpeak);
-        }
-    };
-
-    const stop = () => {
-        if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
+            speakOnce();
         }
     };
 
@@ -804,6 +848,7 @@ const initAudioService = (options = {}) => {
 class PanelEngine {
     constructor() {
         this.initialized = false;
+        this.rootElement = null;
         this.config = {};
         this.calls = null;
         this.carousel = null;
@@ -826,6 +871,8 @@ class PanelEngine {
             defaultUnitTitle: config.defaultUnitTitle || "UNIDADE DE ATENDIMENTO",
             callDuration: config.callDuration || CALL_PRESENTATION_DURATION,
             enableAudio: Boolean(config.enableAudio),
+            audioWhenHidden: Boolean(config.audioWhenHidden),
+            startVisible: config.startVisible !== false,
             audioChimeUrl: config.audioChimeUrl || DEFAULT_CHIME_URL,
             audioRate: config.audioRate || DEFAULT_AUDIO_RATE,
             audioLang: config.audioLang || DEFAULT_AUDIO_LANG,
@@ -838,10 +885,7 @@ class PanelEngine {
         // 1. Injeta CSS institucional
         injectStyles(this.config.cssUrl);
 
-        // 2. Marca o body
-        document.body.classList.add("rbs-active");
-
-        // 3. Monta a interface do Painel a partir do template desacoplado
+        // 2. Monta a interface do Painel a partir do template desacoplado
         const rbsApp = await createPanelDOM({
             logoPrefeitura: this.config.logoPrefeitura,
             logoSistema: this.config.logoSistema,
@@ -849,8 +893,18 @@ class PanelEngine {
             templateUrl: this.config.templateUrl
         });
 
-        if (!document.getElementById("rbs-painel-app")) {
-            document.body.appendChild(rbsApp);
+        this.rootElement = rbsApp;
+        this.syncMountContainer();
+
+        // Garante visibilidade no Top Layer caso o sistema utilize Element.requestFullscreen()
+        document.addEventListener("fullscreenchange", () => this.syncMountContainer());
+        document.addEventListener("webkitfullscreenchange", () => this.syncMountContainer());
+
+        // 3. Define visibilidade inicial
+        if (this.config.startVisible) {
+            document.body.classList.add("rbs-active");
+        } else {
+            document.body.classList.remove("rbs-active");
         }
 
         // 4. Mapeamento de Elementos da Interface
@@ -924,7 +978,7 @@ class PanelEngine {
                 presentationDuration: this.config.callDuration,
                 onCallEnd: () => this.carousel && this.carousel.adjustLines(),
                 onCallAnnounced: (call) => {
-                    if (this.config.enableAudio && this.audio) {
+                    if (this.config.enableAudio && this.audio && (this.isVisible() || this.config.audioWhenHidden)) {
                         this.audio.playCallAudio(call.name, call.location);
                     }
                 }
@@ -952,6 +1006,42 @@ class PanelEngine {
         }
 
         return this;
+    }
+
+    syncMountContainer() {
+        if (!this.rootElement) return;
+        const fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+        let targetContainer = document.body;
+
+        // Se um elemento filho do body estiver em Fullscreen (Top Layer), monta o painel dentro dele
+        if (fsEl && fsEl !== document.documentElement && fsEl !== document.body && fsEl !== this.rootElement) {
+            targetContainer = fsEl;
+        }
+
+        if (targetContainer && this.rootElement.parentElement !== targetContainer) {
+            targetContainer.appendChild(this.rootElement);
+        }
+    }
+
+    show() {
+        this.syncMountContainer();
+        if (!document.body.classList.contains("rbs-active")) {
+            document.body.classList.add("rbs-active");
+            if (this.carousel && typeof this.carousel.adjustLines === "function") {
+                window.requestAnimationFrame(() => this.carousel.adjustLines());
+            }
+        }
+    }
+
+    hide() {
+        if (document.body.classList.contains("rbs-active")) {
+            document.body.classList.remove("rbs-active");
+        }
+        this.syncMountContainer();
+    }
+
+    isVisible() {
+        return document.body.classList.contains("rbs-active");
     }
 
     setUnitTitle(title) {

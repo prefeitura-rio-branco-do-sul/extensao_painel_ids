@@ -1,0 +1,15 @@
+/* ============================================================= */
+/* Regras Específicas do Sistema IDS Saúde (UniGUI / ExtJS)      */
+/* ============================================================= */
+
+/* Oculta canvas estáticos do UniGUI apenas no modo painel */
+body.rbs-active canvas {
+    display: none !important;
+}
+
+/* Mantém o contêiner do UniGUI ativo em background com opacidade zero
+   para preservar o cálculo de layout e eventos AJAX do ExtJS sem erro */
+body.rbs-active #O95_id {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
